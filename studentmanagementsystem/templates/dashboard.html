@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>Dashboard</h1>
+  <div class="card">
+    <h2>Hello, {{ user.name }}!</h2>
+    <p>You are logged in as <strong>{{ user.email }}</strong>.</p>
+    <p class="small">Use the form below to manage your student records.</p>
+  </div>
+
+  <div class="card">
+    <h2>Add Student</h2>
+    <form method="post" action="{{ url_for('add_student') }}">
+      <label for="name">Student Name</label>
+      <input type="text" id="name" name="name" required />
+      <label for="roll">Roll Number</label>
+      <input type="text" id="roll" name="roll" required />
+      <label for="course">Course</label>
+      <input type="text" id="course" name="course" required />
+      <button type="submit">Add Student</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Search Student</h2>
+    <form method="post" action="{{ url_for('search_student') }}">
+      <label for="search_roll">Enter Roll Number</label>
+      <input type="text" id="search_roll" name="roll" value="{{ search_roll }}" />
+      <button type="submit">Search</button>
+    </form>
+
+    {% if search_roll and not search_result %}
+      <p class="small">No student was found with roll <strong>{{ search_roll }}</strong>.</p>
+    {% elif search_result %}
+      <div class="card">
+        <h3>Search Result</h3>
+        <p><strong>Name:</strong> {{ search_result.name }}</p>
+        <p><strong>Roll:</strong> {{ search_result.roll }}</p>
+        <p><strong>Course:</strong> {{ search_result.course }}</p>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h2>Your Students</h2>
+    {% if students %}
+      <table>
+        <tr>
+          <th>Name</th>
+          <th>Roll</th>
+          <th>Course</th>
+          <th>Action</th>
+        </tr>
+        {% for student in students %}
+          <tr>
+            <td>{{ student.name }}</td>
+            <td>{{ student.roll }}</td>
+            <td>{{ student.course }}</td>
+            <td>
+              <form method="post" action="{{ url_for('delete_student') }}" style="margin:0;">
+                <input type="hidden" name="roll" value="{{ student.roll }}" />
+                <button type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </table>
+    {% else %}
+      <p>No student records yet.</p>
+    {% endif %}
+  </div>
+{% endblock %}

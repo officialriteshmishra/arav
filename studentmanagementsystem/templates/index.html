@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="hero">
+    <h1>EduTrack: Professional Student Management</h1>
+    <p>EduTrack works on Windows and Android through a browser. Sign up, log in, manage students, and reset passwords with a modern interface.</p>
+    <div class="hero-buttons">
+      <a class="btn" href="{{ url_for('signup') }}">Create Account</a>
+      <a class="btn btn-secondary" href="{{ url_for('login') }}">Log In</a>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h2>Setup Steps</h2>
+      <ol>
+        <li>Run <strong>setup.bat</strong> to install dependencies.</li>
+        <li>Use <strong>run_app.bat</strong> to start the application.</li>
+        <li>Open the app in your browser at <strong>http://127.0.0.1:5000</strong>.</li>
+        <li>Sign up and manage students instantly.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2>Features</h2>
+      <ul>
+        <li>Professional login/signup screens</li>
+        <li>Secure password reset options</li>
+        <li>Student add, search, and delete functionality</li>
+        <li>User-specific student lists</li>
+      </ul>
+    </div>
+  </div>
+{% endblock %}

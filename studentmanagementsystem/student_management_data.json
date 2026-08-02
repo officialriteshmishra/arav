@@ -1,0 +1,45 @@
+{
+    "users": [
+        {
+            "name": "Admin",
+            "email": "admin@admin.com",
+            "password": "admin123",
+            "students": []
+        },
+        {
+            "name": "ritesh kumar  mishra",
+            "email": "riteshmishra5943@gmail.com",
+            "password": "Ritesh@123",
+            "students": [
+                {
+                    "name": "ritesh mishra",
+                    "roll": "122115030",
+                    "course": "mca"
+                }
+            ]
+        },
+        {
+            "name": "riteshmishra8718@gmail.com",
+            "email": "riteshmishra8718@gmail.com",
+            "password": "RITESH213",
+            "students": []
+        },
+        {
+            "name": "Ritesh kumar",
+            "email": "riteshmishra@gmail.com",
+            "password": "Ritesh@123",
+            "students": [
+                {
+                    "name": "abhay",
+                    "roll": "001",
+                    "course": "b.sc."
+                },
+                {
+                    "name": "anay tiwari",
+                    "roll": "002",
+                    "course": "b.sc. cs"
+                }
+            ]
+        }
+    ]
+}

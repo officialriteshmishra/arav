@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EduTrack - Student Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="nav">
+          <div>
+            <strong style="font-size: 1.15rem; letter-spacing: 0.04em;">EduTrack</strong>
+          </div>
+          <div>
+            <a href="{{ url_for('index') }}">Home</a>
+            {% if session.get('user_email') %}
+              <a href="{{ url_for('dashboard') }}">Dashboard</a>
+              <a href="{{ url_for('logout') }}">Log Out</a>
+            {% else %}
+              <a href="{{ url_for('login') }}">Log In</a>
+              <a href="{{ url_for('signup') }}">Sign Up</a>
+              <a href="{{ url_for('forgot_password') }}">Reset Password</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </div>
+  </body>
+</html>
